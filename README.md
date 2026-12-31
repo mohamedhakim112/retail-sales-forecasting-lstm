@@ -4,7 +4,22 @@
 
 How many units of an item will a store sell next? This project uses 28 consecutive observations from the same store and product to predict sales for the next observation. The model combines past sales, pricing, calendar effects and promotional signals.
 
-[Model](lstm_model.keras) · [Evaluation report](evaluation_report.txt) · [Run the pipeline](#run-the-pipeline)
+[**Download the 40-slide presentation**](docs/Forecast-AI.pptx?raw=true) · [Model](lstm_model.keras) · [Evaluation report](evaluation_report.txt) · [Run the pipeline](#run-the-pipeline)
+
+## Explore the project
+
+| Stage | Code and findings |
+| --- | --- |
+| 1 · Data cleaning | [Inspect raw sales, remove invalid prices and derive calendar fields](00_clean_data.py) |
+| 2 · Demand analysis | [Statistical tests](analysis/statistical_analysis.py) · [Feature engineering](analysis/feature_engineering.py) · [Visualizations](analysis/visualization.py) · [Feature ranking](analysis/correlation.py) |
+| 3 · Forecasting | [Prepare sequences](04_create_lstm_sequences.py) · [Train](05_train_lstm.py) · [Evaluate](06_evaluate_lstm.py) |
+
+| Monthly sales patterns | Feature relationships |
+| :---: | :---: |
+| ![Average sales by month](analysis/visualizations/average_sales_by_month.png) | ![Feature correlations with sales](analysis/correlation/feature_correlation_with_sales.png) |
+| [Browse all nine exploratory charts](analysis/visualizations/) | [Browse all three correlation and ranking charts](analysis/correlation/) |
+
+The [final presentation](docs/Forecast-AI.pptx) covers the wider Forecast AI project, including GRU, LightGBM and an application demo. This repository contains the exploratory analysis and LSTM implementation.
 
 ## Test results
 
@@ -49,7 +64,18 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Place the cleaned dataset at `Milestone_1/clean_dataset.csv`. The dataset is excluded from Git. Use one row per store, item and date with a header matching the original schema.
+If starting from raw data, place the original CSV at `Milestone_1/data.csv` and run `python 00_clean_data.py`. This step loads the full table into memory and opens interactive plots. Close each plot to continue.
+
+For the optional exploratory analysis, run the following after cleaning. Its feature table is separate from the one used for LSTM training.
+
+```powershell
+python analysis/feature_engineering.py
+python analysis/statistical_analysis.py
+python analysis/visualization.py
+python analysis/correlation.py
+```
+
+If you already have cleaned data, skip step 00 and place the cleaned dataset at `Milestone_1/clean_dataset.csv`. The dataset is excluded from Git. Use one row per store, item and date with a header matching the original schema.
 
 <details>
 <summary>Input columns</summary>
